@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="screen" content="1"><title>우리집</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="screen" content="2"><title>우리집</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -677,7 +677,7 @@ const ymd=d=>`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,won=n=>
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},hm=t=>{const d=new Date(t);return z(d.getHours())+':'+z(d.getMinutes())};
 const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e};
 /* 새로 바뀐 점: 맨 앞에 추가. 폰마다 한 번 보여 준다 */
-const NEWS=[{v:1,t:['이제 화면과 위젯이 저절로 새것으로 바뀝니다. 매번 다시 설치하지 않아도 됩니다.']}],VER=+document.querySelector('meta[name=screen]').content,
+const NEWS=[{v:2,t:['자동 업데이트가 연결됐습니다. 이 안내가 보이면 설치 없이 새 화면을 잘 받은 것입니다.']},{v:1,t:['이제 화면과 위젯이 저절로 새것으로 바뀝니다. 매번 다시 설치하지 않아도 됩니다.']}],VER=+document.querySelector('meta[name=screen]').content,
 /* 분류 단어 추가: 앱에 든 단어로 못 찾았을 때 쓴다 */
 WORDS={'식비':'밀키트,반조리,육회,곱창,막창,대창,족발집,죽,쌈밥,백반,한정식'},hint=w=>{const k=(w||'').replace(/\s/g,'');let b='',n=0;for(const c in WORDS)for(const x of WORDS[c].split(','))if(x.length>n&&(x.length>1?k.includes(x):k===x)){b=c;n=x.length}return b};
 const FL=['remind','lock','hide','cycle','cyclew'];let st=JSON.parse(N.state()),S=st.snap,tab=['cal','led','set'].includes(st.tab)?st.tab:'cal',sel=ymd(new Date()),ym=S?.ym||sel.slice(0,7),wait={},seq=0,eid='';
